@@ -1,0 +1,15 @@
+digraph PostDomTree_while_test {
+    label="Post-Dominator Tree: while_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightyellow];
+    edge [color=darkgoldenrod];
+
+    "entry";
+    "while.cond";
+    "while.body";
+    "while.end" [fillcolor=lightgreen, label="while.end\n(exit)"];
+
+    "while.cond" -> "entry";
+    "while.end" -> "while.cond";
+    "while.cond" -> "while.body";
+}

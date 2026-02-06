@@ -1,0 +1,15 @@
+digraph DomTree_if_else_test {
+    label="Dominator Tree: if_else_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightcoral];
+    edge [color=darkred];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(root)"];
+    "if.then";
+    "return";
+    "if.else";
+
+    "entry" -> "if.then";
+    "entry" -> "return";
+    "entry" -> "if.else";
+}

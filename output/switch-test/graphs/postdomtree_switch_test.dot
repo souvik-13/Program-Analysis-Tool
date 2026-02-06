@@ -1,0 +1,19 @@
+digraph PostDomTree_switch_test {
+    label="Post-Dominator Tree: switch_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightyellow];
+    edge [color=darkgoldenrod];
+
+    "entry";
+    "sw.default";
+    "sw.bb";
+    "sw.epilog" [fillcolor=lightgreen, label="sw.epilog\n(exit)"];
+    "sw.bb1";
+    "sw.bb2";
+
+    "sw.epilog" -> "entry";
+    "sw.epilog" -> "sw.default";
+    "sw.epilog" -> "sw.bb";
+    "sw.epilog" -> "sw.bb1";
+    "sw.epilog" -> "sw.bb2";
+}

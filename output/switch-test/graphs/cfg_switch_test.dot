@@ -1,0 +1,22 @@
+digraph CFG_switch_test {
+    label="CFG: switch_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightblue];
+    edge [color=black];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(entry)"];
+    "sw.bb";
+    "sw.bb1";
+    "sw.bb2";
+    "sw.default";
+    "sw.epilog" [fillcolor=lightyellow, label="sw.epilog\n(exit)"];
+
+    "entry" -> "sw.default";
+    "entry" -> "sw.bb";
+    "entry" -> "sw.bb1";
+    "entry" -> "sw.bb2";
+    "sw.bb" -> "sw.epilog";
+    "sw.bb1" -> "sw.epilog";
+    "sw.bb2" -> "sw.epilog";
+    "sw.default" -> "sw.epilog";
+}

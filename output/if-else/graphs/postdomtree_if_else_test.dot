@@ -1,0 +1,15 @@
+digraph PostDomTree_if_else_test {
+    label="Post-Dominator Tree: if_else_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightyellow];
+    edge [color=darkgoldenrod];
+
+    "entry";
+    "if.then";
+    "return" [fillcolor=lightgreen, label="return\n(exit)"];
+    "if.else";
+
+    "return" -> "entry";
+    "return" -> "if.then";
+    "return" -> "if.else";
+}

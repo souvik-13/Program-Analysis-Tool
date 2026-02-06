@@ -1,0 +1,16 @@
+digraph CFG_while_test {
+    label="CFG: while_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightblue];
+    edge [color=black];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(entry)"];
+    "while.cond";
+    "while.body";
+    "while.end" [fillcolor=lightyellow, label="while.end\n(exit)"];
+
+    "entry" -> "while.cond";
+    "while.cond" -> "while.body";
+    "while.cond" -> "while.end";
+    "while.body" -> "while.cond";
+}

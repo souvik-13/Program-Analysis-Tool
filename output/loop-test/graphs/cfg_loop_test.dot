@@ -1,0 +1,25 @@
+digraph CFG_loop_test {
+    label="CFG: loop_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightblue];
+    edge [color=black];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(entry)"];
+    "for.cond";
+    "for.body";
+    "if.then";
+    "if.else";
+    "if.end";
+    "for.inc";
+    "for.end" [fillcolor=lightyellow, label="for.end\n(exit)"];
+
+    "entry" -> "for.cond";
+    "for.cond" -> "for.body";
+    "for.cond" -> "for.end";
+    "for.body" -> "if.then";
+    "for.body" -> "if.else";
+    "if.then" -> "if.end";
+    "if.else" -> "if.end";
+    "if.end" -> "for.inc";
+    "for.inc" -> "for.cond";
+}

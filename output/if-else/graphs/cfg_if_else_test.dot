@@ -1,0 +1,16 @@
+digraph CFG_if_else_test {
+    label="CFG: if_else_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightblue];
+    edge [color=black];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(entry)"];
+    "if.then";
+    "if.else";
+    "return" [fillcolor=lightyellow, label="return\n(exit)"];
+
+    "entry" -> "if.then";
+    "entry" -> "if.else";
+    "if.then" -> "return";
+    "if.else" -> "return";
+}

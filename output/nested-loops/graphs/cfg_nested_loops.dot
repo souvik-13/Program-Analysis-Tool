@@ -1,0 +1,32 @@
+digraph CFG_nested_loops {
+    label="CFG: nested_loops";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightblue];
+    edge [color=black];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(entry)"];
+    "for.cond";
+    "for.body";
+    "for.cond1";
+    "for.body3";
+    "if.then";
+    "if.end";
+    "for.inc";
+    "for.end";
+    "for.inc6";
+    "for.end8" [fillcolor=lightyellow, label="for.end8\n(exit)"];
+
+    "entry" -> "for.cond";
+    "for.cond" -> "for.body";
+    "for.cond" -> "for.end8";
+    "for.body" -> "for.cond1";
+    "for.cond1" -> "for.body3";
+    "for.cond1" -> "for.end";
+    "for.body3" -> "if.then";
+    "for.body3" -> "if.end";
+    "if.then" -> "if.end";
+    "if.end" -> "for.inc";
+    "for.inc" -> "for.cond1";
+    "for.end" -> "for.inc6";
+    "for.inc6" -> "for.cond";
+}

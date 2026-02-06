@@ -1,0 +1,15 @@
+digraph DomTree_while_test {
+    label="Dominator Tree: while_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightcoral];
+    edge [color=darkred];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(root)"];
+    "while.cond";
+    "while.body";
+    "while.end";
+
+    "entry" -> "while.cond";
+    "while.cond" -> "while.body";
+    "while.cond" -> "while.end";
+}

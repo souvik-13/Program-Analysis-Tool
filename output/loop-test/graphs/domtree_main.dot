@@ -1,0 +1,9 @@
+digraph DomTree_main {
+    label="Dominator Tree: main";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightcoral];
+    edge [color=darkred];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(root)"];
+
+}

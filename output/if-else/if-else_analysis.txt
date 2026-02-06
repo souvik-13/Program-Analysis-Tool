@@ -1,0 +1,63 @@
+########################################################
+#  CFG and Dominator Analysis Report                   #
+#  Input: ./output/if-else/if-else.ll
+########################################################
+
+================================================================
+Function: if_else_test
+================================================================
+
+=== Control Flow Graph for function: if_else_test ===
+
+Basic Blocks: 4
+
+Block: entry
+  Predecessors: (none - entry block)
+  Successors: if.then, if.else
+
+Block: if.then
+  Predecessors: entry
+  Successors: return
+
+Block: if.else
+  Predecessors: entry
+  Successors: return
+
+Block: return
+  Predecessors: if.then, if.else
+  Successors: (none - exit block)
+
+=== Dominator Sets ===
+
+Dom(entry) = { entry }
+Dom(if.then) = { entry, if.then }
+Dom(return) = { entry, return }
+Dom(if.else) = { entry, if.else }
+
+=== Immediate Dominators ===
+
+IDom(entry) = (none - entry)
+IDom(if.then) = entry
+IDom(return) = entry
+IDom(if.else) = entry
+
+=== Dominator Tree ===
+
+entry
+  if.then
+  return
+  if.else
+
+=== Post-Dominator Sets ===
+
+PostDom(entry) = { entry, return }
+PostDom(if.then) = { if.then, return }
+PostDom(return) = { return }
+PostDom(if.else) = { return, if.else }
+
+
+Graphviz files generated in: ./output/if-else/graphs/
+
+########################################################
+#  Analysis Complete                                   #
+########################################################

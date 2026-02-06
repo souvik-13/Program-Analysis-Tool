@@ -1,0 +1,23 @@
+digraph PostDomTree_loop_test {
+    label="Post-Dominator Tree: loop_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightyellow];
+    edge [color=darkgoldenrod];
+
+    "entry";
+    "for.cond";
+    "for.body";
+    "if.then";
+    "for.end" [fillcolor=lightgreen, label="for.end\n(exit)"];
+    "if.end";
+    "if.else";
+    "for.inc";
+
+    "for.cond" -> "entry";
+    "for.end" -> "for.cond";
+    "if.end" -> "for.body";
+    "if.end" -> "if.then";
+    "for.inc" -> "if.end";
+    "if.end" -> "if.else";
+    "for.cond" -> "for.inc";
+}

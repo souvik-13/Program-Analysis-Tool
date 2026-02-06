@@ -1,0 +1,9 @@
+digraph PostDomTree_main {
+    label="Post-Dominator Tree: main";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightyellow];
+    edge [color=darkgoldenrod];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(exit)"];
+
+}

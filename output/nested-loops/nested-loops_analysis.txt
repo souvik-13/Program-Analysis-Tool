@@ -1,0 +1,150 @@
+########################################################
+#  CFG and Dominator Analysis Report                   #
+#  Input: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/nested-loops/nested-loops.ll
+########################################################
+
+================================================================
+Function: nested_loops
+================================================================
+
+=== Control Flow Graph for function: nested_loops ===
+
+Basic Blocks: 11
+
+Block: entry
+  Predecessors: (none - entry block)
+  Successors: for.cond
+
+Block: for.cond
+  Predecessors: entry, for.inc6
+  Successors: for.body, for.end8
+
+Block: for.body
+  Predecessors: for.cond
+  Successors: for.cond1
+
+Block: for.cond1
+  Predecessors: for.body, for.inc
+  Successors: for.body3, for.end
+
+Block: for.body3
+  Predecessors: for.cond1
+  Successors: if.then, if.end
+
+Block: if.then
+  Predecessors: for.body3
+  Successors: if.end
+
+Block: if.end
+  Predecessors: for.body3, if.then
+  Successors: for.inc
+
+Block: for.inc
+  Predecessors: if.end
+  Successors: for.cond1
+
+Block: for.end
+  Predecessors: for.cond1
+  Successors: for.inc6
+
+Block: for.inc6
+  Predecessors: for.end
+  Successors: for.cond
+
+Block: for.end8
+  Predecessors: for.cond
+  Successors: (none - exit block)
+
+=== Dominator Sets ===
+
+Dom(entry) = { entry }
+Dom(for.cond) = { entry, for.cond }
+Dom(for.body) = { entry, for.cond, for.body }
+Dom(for.cond1) = { entry, for.cond, for.body, for.cond1 }
+Dom(for.end8) = { entry, for.cond, for.end8 }
+Dom(for.body3) = { entry, for.cond, for.body, for.cond1, for.body3 }
+Dom(if.then) = { entry, for.cond, for.body, for.cond1, for.body3, if.then }
+Dom(for.end) = { entry, for.cond, for.body, for.cond1, for.end }
+Dom(for.inc6) = { entry, for.cond, for.body, for.cond1, for.end, for.inc6 }
+Dom(if.end) = { entry, for.cond, for.body, for.cond1, for.body3, if.end }
+Dom(for.inc) = { entry, for.cond, for.body, for.cond1, for.body3, if.end, for.inc }
+
+=== Immediate Dominators ===
+
+IDom(entry) = (none - entry)
+IDom(for.cond) = entry
+IDom(for.body) = for.cond
+IDom(for.cond1) = for.body
+IDom(for.end8) = for.cond
+IDom(for.body3) = for.cond1
+IDom(if.then) = for.body3
+IDom(for.end) = for.cond1
+IDom(for.inc6) = for.end
+IDom(if.end) = for.body3
+IDom(for.inc) = if.end
+
+=== Dominator Tree ===
+
+entry
+  for.cond
+    for.body
+      for.cond1
+        for.body3
+          if.then
+          if.end
+            for.inc
+        for.end
+          for.inc6
+    for.end8
+
+=== Post-Dominator Sets ===
+
+PostDom(entry) = { entry, for.cond, for.end8 }
+PostDom(for.cond) = { for.cond, for.end8 }
+PostDom(for.body) = { for.cond, for.body, for.cond1, for.end8, for.end, for.inc6 }
+PostDom(for.cond1) = { for.cond, for.cond1, for.end8, for.end, for.inc6 }
+PostDom(for.end8) = { for.end8 }
+PostDom(for.body3) = { for.cond, for.cond1, for.end8, for.body3, for.end, for.inc6, if.end, for.inc }
+PostDom(if.then) = { for.cond, for.cond1, for.end8, if.then, for.end, for.inc6, if.end, for.inc }
+PostDom(for.end) = { for.cond, for.end8, for.end, for.inc6 }
+PostDom(for.inc6) = { for.cond, for.end8, for.inc6 }
+PostDom(if.end) = { for.cond, for.cond1, for.end8, for.end, for.inc6, if.end, for.inc }
+PostDom(for.inc) = { for.cond, for.cond1, for.end8, for.end, for.inc6, for.inc }
+
+
+Graphviz files generated in: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/nested-loops/graphs/
+
+================================================================
+Function: main
+================================================================
+
+=== Control Flow Graph for function: main ===
+
+Basic Blocks: 1
+
+Block: entry
+  Predecessors: (none - entry block)
+  Successors: (none - exit block)
+
+=== Dominator Sets ===
+
+Dom(entry) = { entry }
+
+=== Immediate Dominators ===
+
+IDom(entry) = (none - entry)
+
+=== Dominator Tree ===
+
+entry
+
+=== Post-Dominator Sets ===
+
+PostDom(entry) = { entry }
+
+
+Graphviz files generated in: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/nested-loops/graphs/
+
+########################################################
+#  Analysis Complete                                   #
+########################################################

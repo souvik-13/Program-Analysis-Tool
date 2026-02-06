@@ -1,0 +1,9 @@
+digraph CFG_main {
+    label="CFG: main";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightblue];
+    edge [color=black];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(entry)"];
+
+}

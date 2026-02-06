@@ -1,0 +1,23 @@
+digraph DomTree_loop_test {
+    label="Dominator Tree: loop_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightcoral];
+    edge [color=darkred];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(root)"];
+    "for.cond";
+    "for.body";
+    "if.then";
+    "for.end";
+    "if.end";
+    "if.else";
+    "for.inc";
+
+    "entry" -> "for.cond";
+    "for.cond" -> "for.body";
+    "for.body" -> "if.then";
+    "for.cond" -> "for.end";
+    "for.body" -> "if.end";
+    "for.body" -> "if.else";
+    "if.end" -> "for.inc";
+}

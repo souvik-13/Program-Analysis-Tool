@@ -1,0 +1,110 @@
+########################################################
+#  CFG and Dominator Analysis Report                   #
+#  Input: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/switch-test/switch-test.ll
+########################################################
+
+================================================================
+Function: switch_test
+================================================================
+
+=== Control Flow Graph for function: switch_test ===
+
+Basic Blocks: 6
+
+Block: entry
+  Predecessors: (none - entry block)
+  Successors: sw.default, sw.bb, sw.bb1, sw.bb2
+
+Block: sw.bb
+  Predecessors: entry
+  Successors: sw.epilog
+
+Block: sw.bb1
+  Predecessors: entry
+  Successors: sw.epilog
+
+Block: sw.bb2
+  Predecessors: entry
+  Successors: sw.epilog
+
+Block: sw.default
+  Predecessors: entry
+  Successors: sw.epilog
+
+Block: sw.epilog
+  Predecessors: sw.default, sw.bb, sw.bb1, sw.bb2
+  Successors: (none - exit block)
+
+=== Dominator Sets ===
+
+Dom(entry) = { entry }
+Dom(sw.default) = { entry, sw.default }
+Dom(sw.bb) = { entry, sw.bb }
+Dom(sw.epilog) = { entry, sw.epilog }
+Dom(sw.bb1) = { entry, sw.bb1 }
+Dom(sw.bb2) = { entry, sw.bb2 }
+
+=== Immediate Dominators ===
+
+IDom(entry) = (none - entry)
+IDom(sw.default) = entry
+IDom(sw.bb) = entry
+IDom(sw.epilog) = entry
+IDom(sw.bb1) = entry
+IDom(sw.bb2) = entry
+
+=== Dominator Tree ===
+
+entry
+  sw.default
+  sw.bb
+  sw.epilog
+  sw.bb1
+  sw.bb2
+
+=== Post-Dominator Sets ===
+
+PostDom(entry) = { entry, sw.epilog }
+PostDom(sw.default) = { sw.default, sw.epilog }
+PostDom(sw.bb) = { sw.bb, sw.epilog }
+PostDom(sw.epilog) = { sw.epilog }
+PostDom(sw.bb1) = { sw.epilog, sw.bb1 }
+PostDom(sw.bb2) = { sw.epilog, sw.bb2 }
+
+
+Graphviz files generated in: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/switch-test/graphs/
+
+================================================================
+Function: main
+================================================================
+
+=== Control Flow Graph for function: main ===
+
+Basic Blocks: 1
+
+Block: entry
+  Predecessors: (none - entry block)
+  Successors: (none - exit block)
+
+=== Dominator Sets ===
+
+Dom(entry) = { entry }
+
+=== Immediate Dominators ===
+
+IDom(entry) = (none - entry)
+
+=== Dominator Tree ===
+
+entry
+
+=== Post-Dominator Sets ===
+
+PostDom(entry) = { entry }
+
+
+Graphviz files generated in: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/switch-test/graphs/
+
+########################################################
+#  Analysis Complete                                   #
+########################################################

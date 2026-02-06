@@ -1,0 +1,181 @@
+########################################################
+#  CFG and Dominator Analysis Report                   #
+#  Input: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/loop-test/loop-test.ll
+########################################################
+
+================================================================
+Function: loop_test
+================================================================
+
+=== Control Flow Graph for function: loop_test ===
+
+Basic Blocks: 8
+
+Block: entry
+  Predecessors: (none - entry block)
+  Successors: for.cond
+
+Block: for.cond
+  Predecessors: entry, for.inc
+  Successors: for.body, for.end
+
+Block: for.body
+  Predecessors: for.cond
+  Successors: if.then, if.else
+
+Block: if.then
+  Predecessors: for.body
+  Successors: if.end
+
+Block: if.else
+  Predecessors: for.body
+  Successors: if.end
+
+Block: if.end
+  Predecessors: if.then, if.else
+  Successors: for.inc
+
+Block: for.inc
+  Predecessors: if.end
+  Successors: for.cond
+
+Block: for.end
+  Predecessors: for.cond
+  Successors: (none - exit block)
+
+=== Dominator Sets ===
+
+Dom(entry) = { entry }
+Dom(for.cond) = { entry, for.cond }
+Dom(for.body) = { entry, for.cond, for.body }
+Dom(if.then) = { entry, for.cond, for.body, if.then }
+Dom(for.end) = { entry, for.cond, for.end }
+Dom(if.end) = { entry, for.cond, for.body, if.end }
+Dom(if.else) = { entry, for.cond, for.body, if.else }
+Dom(for.inc) = { entry, for.cond, for.body, if.end, for.inc }
+
+=== Immediate Dominators ===
+
+IDom(entry) = (none - entry)
+IDom(for.cond) = entry
+IDom(for.body) = for.cond
+IDom(if.then) = for.body
+IDom(for.end) = for.cond
+IDom(if.end) = for.body
+IDom(if.else) = for.body
+IDom(for.inc) = if.end
+
+=== Dominator Tree ===
+
+entry
+  for.cond
+    for.body
+      if.then
+      if.end
+        for.inc
+      if.else
+    for.end
+
+=== Post-Dominator Sets ===
+
+PostDom(entry) = { entry, for.cond, for.end }
+PostDom(for.cond) = { for.cond, for.end }
+PostDom(for.body) = { for.cond, for.body, for.end, if.end, for.inc }
+PostDom(if.then) = { for.cond, if.then, for.end, if.end, for.inc }
+PostDom(for.end) = { for.end }
+PostDom(if.end) = { for.cond, for.end, if.end, for.inc }
+PostDom(if.else) = { for.cond, for.end, if.end, if.else, for.inc }
+PostDom(for.inc) = { for.cond, for.end, for.inc }
+
+
+Graphviz files generated in: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/loop-test/graphs/
+
+================================================================
+Function: while_test
+================================================================
+
+=== Control Flow Graph for function: while_test ===
+
+Basic Blocks: 4
+
+Block: entry
+  Predecessors: (none - entry block)
+  Successors: while.cond
+
+Block: while.cond
+  Predecessors: entry, while.body
+  Successors: while.body, while.end
+
+Block: while.body
+  Predecessors: while.cond
+  Successors: while.cond
+
+Block: while.end
+  Predecessors: while.cond
+  Successors: (none - exit block)
+
+=== Dominator Sets ===
+
+Dom(entry) = { entry }
+Dom(while.cond) = { entry, while.cond }
+Dom(while.body) = { entry, while.cond, while.body }
+Dom(while.end) = { entry, while.cond, while.end }
+
+=== Immediate Dominators ===
+
+IDom(entry) = (none - entry)
+IDom(while.cond) = entry
+IDom(while.body) = while.cond
+IDom(while.end) = while.cond
+
+=== Dominator Tree ===
+
+entry
+  while.cond
+    while.body
+    while.end
+
+=== Post-Dominator Sets ===
+
+PostDom(entry) = { entry, while.cond, while.end }
+PostDom(while.cond) = { while.cond, while.end }
+PostDom(while.body) = { while.cond, while.body, while.end }
+PostDom(while.end) = { while.end }
+
+
+Graphviz files generated in: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/loop-test/graphs/
+
+================================================================
+Function: main
+================================================================
+
+=== Control Flow Graph for function: main ===
+
+Basic Blocks: 1
+
+Block: entry
+  Predecessors: (none - entry block)
+  Successors: (none - exit block)
+
+=== Dominator Sets ===
+
+Dom(entry) = { entry }
+
+=== Immediate Dominators ===
+
+IDom(entry) = (none - entry)
+
+=== Dominator Tree ===
+
+entry
+
+=== Post-Dominator Sets ===
+
+PostDom(entry) = { entry }
+
+
+Graphviz files generated in: /home/souvik/WorkDir/IITR/4-2/CSL-506 Program Analysis and Testing/Assignment 1/output/loop-test/graphs/
+
+########################################################
+#  Analysis Complete                                   #
+########################################################

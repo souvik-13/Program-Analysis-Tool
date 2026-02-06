@@ -1,0 +1,19 @@
+digraph DomTree_switch_test {
+    label="Dominator Tree: switch_test";
+    labelloc=t;
+    node [shape=box, style=filled, fillcolor=lightcoral];
+    edge [color=darkred];
+
+    "entry" [fillcolor=lightgreen, label="entry\n(root)"];
+    "sw.default";
+    "sw.bb";
+    "sw.epilog";
+    "sw.bb1";
+    "sw.bb2";
+
+    "entry" -> "sw.default";
+    "entry" -> "sw.bb";
+    "entry" -> "sw.epilog";
+    "entry" -> "sw.bb1";
+    "entry" -> "sw.bb2";
+}
